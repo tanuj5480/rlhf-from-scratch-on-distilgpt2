@@ -473,7 +473,6 @@ def reward_train_step(model, reward_head, batch, optimizer):
         rejected_hidden = rejected_outputs
         
     # 2. CRITICAL: Extract the final token position hidden state: (B, D)
-    # If your toy setup uses static lengths, slicing at index -1 isolates the terminal state
     chosen_terminal = chosen_hidden[:, -1, :]
     rejected_terminal = rejected_hidden[:, -1, :]
 
