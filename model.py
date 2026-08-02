@@ -494,8 +494,16 @@ def reward_train_step(model, reward_head, batch, optimizer):
     
     return {'loss': reward_loss.item(), 'accuracy': reward_accuracy.item()}
 
-# Step 41 - sequence_logprob (not yet solved)
-# TODO: implement
+# Step 41 - sequence_logprob
+import torch
+import torch.nn.functional as F
+
+def sequence_logprob(logits, token_ids):
+    """Sum log probabilities of the selected tokens along the sequence dimension."""
+    # TODO: return a scalar tensor equal to sum_t log_softmax(logits)[t, token_ids[t]]
+    log_probs = F.log_softmax(logits, dim=-1)
+    selected_log_probs = log_probs.gather(dim=-1, index=token_ids.unsqueeze(-1)).squeeze(-1)
+    return selected_log_probs.sum()
 
 # Step 42 - per_token_kl (not yet solved)
 # TODO: implement
