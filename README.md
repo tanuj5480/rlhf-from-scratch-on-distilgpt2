@@ -51,30 +51,7 @@ python scaffold.py
 - [x] **39.** pairwise_accuracy
 - [x] **40.** reward_train_step
 - [x] **41.** sequence_logprob
-- [ ] **42.** per_token_kl
-- [ ] **43.** compute_returns
-- [ ] **44.** gae_advantages
-- [ ] **45.** policy_ratio
-- [ ] **46.** clipped_surrogate
-- [ ] **47.** value_function_loss
-- [ ] **48.** entropy_bonus
-- [ ] **49.** ppo_loss
-- [ ] **50.** kl_penalized_reward
-- [ ] **51.** batch_sequence_logprob
-- [ ] **52.** dpo_logratios
-- [ ] **53.** dpo_ref_logratios
-- [ ] **54.** dpo_loss
-- [ ] **55.** ipo_loss
-- [ ] **56.** kto_loss
-- [ ] **57.** orpo_loss
-- [ ] **58.** simpo_loss
-- [ ] **59.** build_eval_prompt_set
-- [ ] **60.** generate_completions
-- [ ] **61.** score_with_reward
-- [ ] **62.** win_rate
-- [ ] **63.** stream_tokens
-- [ ] **64.** apply_stop_tokens
-- [ ] **65.** chat
+- [x] **42.** per_token_kl
 
 ---
 

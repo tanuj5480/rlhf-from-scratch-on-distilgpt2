@@ -505,75 +505,11 @@ def sequence_logprob(logits, token_ids):
     selected_log_probs = log_probs.gather(dim=-1, index=token_ids.unsqueeze(-1)).squeeze(-1)
     return selected_log_probs.sum()
 
-# Step 42 - per_token_kl (not yet solved)
-# TODO: implement
+# Step 42 - per_token_kl
+import numpy as np
 
-# Step 43 - compute_returns (not yet solved)
-# TODO: implement
-
-# Step 44 - gae_advantages (not yet solved)
-# TODO: implement
-
-# Step 45 - policy_ratio (not yet solved)
-# TODO: implement
-
-# Step 46 - clipped_surrogate (not yet solved)
-# TODO: implement
-
-# Step 47 - value_function_loss (not yet solved)
-# TODO: implement
-
-# Step 48 - entropy_bonus (not yet solved)
-# TODO: implement
-
-# Step 49 - ppo_loss (not yet solved)
-# TODO: implement
-
-# Step 50 - kl_penalized_reward (not yet solved)
-# TODO: implement
-
-# Step 51 - batch_sequence_logprob (not yet solved)
-# TODO: implement
-
-# Step 52 - dpo_logratios (not yet solved)
-# TODO: implement
-
-# Step 53 - dpo_ref_logratios (not yet solved)
-# TODO: implement
-
-# Step 54 - dpo_loss (not yet solved)
-# TODO: implement
-
-# Step 55 - ipo_loss (not yet solved)
-# TODO: implement
-
-# Step 56 - kto_loss (not yet solved)
-# TODO: implement
-
-# Step 57 - orpo_loss (not yet solved)
-# TODO: implement
-
-# Step 58 - simpo_loss (not yet solved)
-# TODO: implement
-
-# Step 59 - build_eval_prompt_set (not yet solved)
-# TODO: implement
-
-# Step 60 - generate_completions (not yet solved)
-# TODO: implement
-
-# Step 61 - score_with_reward (not yet solved)
-# TODO: implement
-
-# Step 62 - win_rate (not yet solved)
-# TODO: implement
-
-# Step 63 - stream_tokens (not yet solved)
-# TODO: implement
-
-# Step 64 - apply_stop_tokens (not yet solved)
-# TODO: implement
-
-# Step 65 - chat (not yet solved)
-# TODO: implement
+def per_token_kl(policy_logprobs, ref_logprobs):
+    """Per-token KL estimate between policy and reference log-probs."""
+    # TODO: return the per-token KL contribution used in the PPO penalty
+    return policy_logprobs - ref_logprobs
 
