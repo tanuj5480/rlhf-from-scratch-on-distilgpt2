@@ -528,3 +528,18 @@ def compute_returns(rewards, gamma=0.99):
 
     return res[::-1]
 
+# Step 44 - gae_advantages
+def gae_advantages(rewards, values, gamma=0.99, lam=0.95):
+    # TODO: compute GAE advantages of shape (T,) from rewards (T,) and values (T+1,)
+    rew_r = torch.flip(rewards, dims=[0])
+    values_r = torch.flip(values, dims=[0])
+
+    at = 0
+    gae = []
+    for i in range(1, len(values)):
+        delta_i = rew_r[i-1] + gamma * values_r[i-1] - values_r[i]
+        at = delta_i + gamma * lam * at
+        gae.append(at)
+
+    return torch.stack(gae[::-1])
+
