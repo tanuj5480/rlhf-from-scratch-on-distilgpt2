@@ -513,3 +513,18 @@ def per_token_kl(policy_logprobs, ref_logprobs):
     # TODO: return the per-token KL contribution used in the PPO penalty
     return policy_logprobs - ref_logprobs
 
+# Step 43 - compute_returns
+import numpy as np
+
+def compute_returns(rewards, gamma=0.99):
+    """Return the discounted return at each timestep as a 1D numpy array."""
+    # TODO: turn a per-timestep reward sequence into discounted returns
+    rev_rev = rewards[::-1]
+    res = []
+    res.append(rev_rev[0])
+    for i in range(1,len(rewards)):
+        val = rev_rev[i] + gamma * res[i-1]
+        res.append(val)
+
+    return res[::-1]
+
