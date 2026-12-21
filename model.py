@@ -559,3 +559,11 @@ def clipped_surrogate(ratio, advantages, clip_eps=0.2):
     # TODO: combine ratio and advantages via the PPO clipped objective and return a scalar loss
     return -1*torch.mean( torch.min(ratio*advantages, torch.clip(ratio, 1-clip_eps, 1+ clip_eps)*advantages) )
 
+# Step 47 - value_function_loss
+import torch
+
+def value_function_loss(values, returns):
+    """Mean squared error between predicted values and target returns."""
+    # TODO: compute mean((values - returns) ** 2) as a scalar tensor
+    return torch.mean((values - returns) ** 2)
+
