@@ -602,3 +602,16 @@ def kl_penalized_reward(reward, kl, beta=0.1):
     # TODO: combine the reward model score with a beta-weighted KL penalty
     return reward - beta * kl
 
+# Step 51 - batch_sequence_logprob
+import torch
+import torch.nn.functional as F
+
+def batch_sequence_logprob(logits, token_ids, attention_mask=None):
+    # TODO: return a (B,) tensor of summed token log probabilities, respecting attention_mask.
+    log_probs = F.log_softmax(logits, dim=-1)
+    selected_log_probs = log_probs.gather(dim=-1, index=token_ids.unsqueeze(-1)).squeeze(-1)
+    if attention_mask is not None:
+        selected_log_probs = selected_log_probs * attention_mask.to(selected_log_probs.dtype)
+    
+    return selected_log_probs.sum(dim=-1)
+
