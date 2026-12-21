@@ -578,3 +578,19 @@ def entropy_bonus(logits):
     
     return torch.mean( -1*torch.sum( p * lg_p, dim=-1))
 
+# Step 49 - ppo_loss
+import torch
+
+def ppo_loss(ratio, advantages, values, returns, logits, clip_eps=0.2, vf_coef=0.5, ent_coef=0.01):
+    # TODO: combine clipped surrogate, value loss, and entropy bonus into the full PPO loss dict.
+    clipped_surr = clipped_surrogate(ratio, advantages, clip_eps)
+    value_function_lss = value_function_loss(values, returns)
+    ent_bonus = entropy_bonus(logits)
+
+    combined_loss = clipped_surr + vf_coef * value_function_lss - ent_coef * ent_bonus
+    return {'entropy': ent_bonus
+            , 'loss': combined_loss
+            , 'policy_loss': clipped_surr
+            , 'value_loss': value_function_lss
+            }
+
