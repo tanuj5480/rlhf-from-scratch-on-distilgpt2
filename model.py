@@ -567,3 +567,14 @@ def value_function_loss(values, returns):
     # TODO: compute mean((values - returns) ** 2) as a scalar tensor
     return torch.mean((values - returns) ** 2)
 
+# Step 48 - entropy_bonus
+import torch
+
+def entropy_bonus(logits):
+    """Return mean categorical entropy of the distribution defined by `logits` over the last axis."""
+    # TODO: softmax over the vocab axis, compute -sum(p * log p), then average.
+    lg_p = torch.nn.functional.log_softmax(logits, dim=-1)
+    p = torch.exp(lg_p)
+    
+    return torch.mean( -1*torch.sum( p * lg_p, dim=-1))
+
