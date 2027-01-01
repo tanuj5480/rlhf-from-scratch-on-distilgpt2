@@ -630,3 +630,15 @@ def dpo_ref_logratios(ref_chosen_logps, ref_rejected_logps):
     # TODO: return per-example chosen minus rejected reference log probabilities
     return ref_chosen_logps - ref_rejected_logps
 
+# Step 54 - dpo_loss
+import torch
+import torch.nn.functional as F
+
+def dpo_loss(policy_chosen_logps, policy_rejected_logps, ref_chosen_logps, ref_rejected_logps, beta=0.1):
+    """Return the DPO loss as a scalar torch tensor."""
+    # TODO: combine policy and reference log-ratios into the DPO log-sigmoid loss
+    dpo_logratio = dpo_logratios(policy_chosen_logps, policy_rejected_logps)
+    dpo_ref_logratio = dpo_ref_logratios(ref_chosen_logps, ref_rejected_logps)
+
+    return -1* torch.mean(F.logsigmoid(beta * (dpo_logratio - dpo_ref_logratio) ))
+
